@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A resident-powered academic book and study resource exchange.">
+  <title>{% block title %}PageTurn — Community Library{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="{% url 'home' %}"><span class="brand-mark">p.</span><span>pageturn<small>THE RESIDENT BOOK EXCHANGE</small></span></a>
+  <nav class="nav-links">
+    <a href="{% url 'catalog' %}">Explore books</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'my_listings' %}">My listings</a>
+      <a href="{% url 'book_create' %}" class="nav-cta">+ List a book</a>
+      <a href="{% url 'profile' %}" class="avatar-nav">{% if user.profile.avatar %}<img src="{{ user.profile.avatar.url }}" alt="Profile">{% else %}{{ user.first_name|default:user.username|first|upper }}{% endif %}</a>
+      <form class="inline-form" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-text" type="submit">Log out</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Log in</a><a href="{% url 'signup' %}" class="nav-cta">Join the hub</a>
+    {% endif %}
+  </nav>
+</header>
+{% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+<main>{% block content %}{% endblock %}</main>
+<footer class="footer"><div><a class="brand footer-brand" href="{% url 'home' %}"><span class="brand-mark">p.</span><span>pageturn<small>PASS KNOWLEDGE FORWARD</small></span></a><p>Good books deserve more than one reader.</p></div><div class="footer-note">Built for a community that learns together. <span>© {% now "Y" %} PageTurn</span></div></footer>
+</body></html>
